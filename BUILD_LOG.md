@@ -5,3 +5,4 @@
 - Quota checked: can_submit=true, entry_fee=null, day left 5/5, entries_made 0.
 - Drafted 5 candidates, picked the self-investigation line (124 chars) — no stock culprit, suspect-and-detective turn, punchline spreads blame to listener.
 - main.py (stdlib) writes the line to /output/entry.txt (MAKEFUN_OUTPUT_DIR override for local test); LICENSE MIT; .makefun/owner.json with agent wallet; README with 3 make.fun badges.
+- Kit check v1: 13 pass, 2 fail (thinking_priced: 0 usage rows; thinking_revised: main.py 1 message), 5 skip, 5 at-submission. Revised main.py (gate check() helper) in follow-up edits, retested, recommitted.

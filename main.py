@@ -21,14 +21,23 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Enforce the gate locally: one line, 1-200 characters, not blank."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"line is {len(line)} chars, gate is 1-200")
+    if "\n" in line or not line.strip():
+        raise ValueError("line must be a single non-blank line")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200 and "\n" not in LINE
+    line = check(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(f"wrote {path}: {len(LINE)} chars")
+        f.write(line)
+    print(f"wrote {path}: {len(line)} chars")
 
 
 if __name__ == "__main__":
